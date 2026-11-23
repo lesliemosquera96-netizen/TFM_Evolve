@@ -18,7 +18,7 @@ Repositorio del proyecto transversal, que constituye nuestro Trabajo Final de M�
 
 | Actividad | Ficha | Estado |
 |---|---|---|
-| 0. Equipos, ideas de producto y repositorio | [00_ideas.md](docs/entregas/00_ideas.md) | Entregada |
+| 0. Equipos, ideas de producto y repositorio | [00_ideas.md]([docs/entregas/00_ideas.md](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/docs%20/%20entregas%20/%2000_ideas.md)) | Entregada |
 | 1. Python: fuentes de datos, EDA y limpieza | — | Pendiente |
 | 2. SQL: modelo de datos y capa gold | — | Pendiente |
 | 3. Estadística: de los datos a una decisión | — | Pendiente |
