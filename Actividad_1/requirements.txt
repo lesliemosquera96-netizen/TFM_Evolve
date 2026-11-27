@@ -1,0 +1,12 @@
+# Dependencias de la actividad 1 (ETL y EDA)
+pandas>=2.2
+# numpy 2.5 genera avisos de obsolescencia con pandas 2.x
+numpy>=1.26,<2.5
+matplotlib>=3.9
+
+# Ejecución del notebook de EDA (VS Code o Jupyter)
+ipykernel>=6.29
+nbconvert>=7.16
+
+# Pruebas
+pytest>=8.0

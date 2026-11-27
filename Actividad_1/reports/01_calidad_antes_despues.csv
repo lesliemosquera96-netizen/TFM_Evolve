@@ -1,0 +1,11 @@
+indicador,original,silver
+filas,35040,35040
+columnas,11,13
+valores_nulos,0,53
+filas_duplicadas,0,0
+marcas_temporales_duplicadas,0,0
+registros_fuera_de_orden,365,0
+intervalos_faltantes,0,0
+valores_fuera_de_rango,0,0
+lecturas_con_todas_las_medidas_a_cero,1,0
+co2_cero_con_consumo_alto,47,0

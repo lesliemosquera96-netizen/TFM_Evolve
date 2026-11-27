@@ -1,0 +1,14 @@
+regla,observado,cumple
+filas conservadas = filas originales sin duplicados,35040,True
+ts_inicio es de tipo fecha,datetime64[us],True
+ts_inicio sin duplicados,0,True
+orden cronológico,True,True
+sin intervalos faltantes,0,True
+cada intervalo dura 15 minutos,True,True
+dia_semana coincide con ts_inicio,0,True
+tipo_dia coincide con ts_inicio,0,True
+categorías sin valores fuera de catálogo,0,True
+medidas de tipo numérico,todas,True
+medidas dentro de rangos físicos,0,True
+nulos de energía solo en lecturas nulas marcadas,1,True
+nulos de CO2 solo en filas marcadas,48,True

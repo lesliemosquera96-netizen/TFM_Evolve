@@ -1,0 +1,8 @@
+paso,registros_afectados,detalle
+renombrar_columnas,0,11 columnas renombradas a snake_case
+eliminar_duplicados,0,filas exactamente iguales
+construir_marcas_temporales,365,registros de las 00:00 trasladados al día siguiente
+tipificar_categorias,0,etiquetas fuera de las categorías permitidas
+marcar_lecturas_nulas,1,medidas a nulo en intervalos sin lectura
+marcar_co2_incoherente,47,co2_t a nulo cuando vale 0 con consumo alto
+ordenar_columnas,0,orden por ts_inicio
