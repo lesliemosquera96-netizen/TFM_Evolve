@@ -31,9 +31,9 @@ Repositorio del proyecto transversal, que constituye nuestro Trabajo Final de M�
 ### Actividad 1: enlaces rápidos
 
 - [Documento de la entrega](docs/entregas/01_python.md)
-- [ETL modular](src/) y [pipeline](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/src)
+- [ETL modular](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/src/etl) y [pipeline](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/src)
 - [Notebook de EDA]([notebooks/01_eda.ipynb](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/notebooks))
-- [Datos: obtención, variables y salida silver](data/README.md)
+- [Datos: obtención, variables y salida silver]([data/README.md](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/Actividad_1/data/README.md))
 - [Informes de calidad (antes/después, acciones y validación)](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/reports)
 - [Pruebas]([tests/test_transform.py](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/tests)) y [dependencias](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/Actividad_1/requirements.txt)
 
