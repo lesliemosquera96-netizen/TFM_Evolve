@@ -1,7 +1,7 @@
 # Actividad 1. Python: fuentes de datos, EDA y limpieza
 
-**Idea candidata:** Sistema de IA para optimización energética y mantenimiento predictivo industrial (idea 3 de la [actividad 0](docs/entregas/00_ideas.md)).
-**Evidencias:** [ETL en `src/`]([../../src/](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/src)) · [notebook de EDA]([../../notebooks/01_eda.ipynb](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/notebooks)) · [instrucciones de datos]([[../../data/README.md](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/README.md)](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/Actividad_1/data/README.md)) · [informes de calidad]((https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/tests))
+**Idea candidata:** Sistema de IA para optimización energética y mantenimiento predictivo industrial (idea 3 de la [actividad 0](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/docs/entregas/00_ideas.md)).
+**Evidencias:** [ETL en `src/`](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/src) · [notebook de EDA](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/Actividad_1/notebooks/01_eda.ipynb) · [instrucciones de datos](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/Actividad_1/data/README.md) · [informes de calidad](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/reports)
 
 ---
 
@@ -56,7 +56,7 @@ En esta actividad comprobamos si los datos permiten construir esa previsión: qu
 - **Retraso:** en una planta real, el contador ofrecería cada medición al terminar el intervalo. En esta fuente, todo el periodo está disponible de antemano, así que el pipeline deberá simular la llegada de los datos respetando el orden temporal.
 - **Adecuación al producto:** una resolución de 15 minutos es suficiente para prever el consumo del día siguiente por franjas y para detectar comportamientos anómalos en el mismo día. Un solo año permite observar la estacionalidad semanal y algunos festivos, pero no comparar el mismo mes entre años.
 
-**Granularidad y variables.** Cada fila representa **la energía consumida por toda la planta en un intervalo de 15 minutos**. No hay medidas por máquina ni por línea de producción. El registro se identifica de forma única por su marca temporal (`ts_inicio` en silver). La tabla completa de variables, tipos y unidades está en [data/README.md]([../../data/README.md#variables-de-silver](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/Actividad_1/data/README.md)).
+**Granularidad y variables.** Cada fila representa **la energía consumida por toda la planta en un intervalo de 15 minutos**. No hay medidas por máquina ni por línea de producción. El registro se identifica de forma única por su marca temporal (`ts_inicio` en silver). La tabla completa de variables, tipos y unidades está en [data/README.md](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/Actividad_1/data/README.md).
 
 | Variable original | Variable en silver | Tipo | Unidad |
 |---|---|---|---|
@@ -74,7 +74,7 @@ Solo se utiliza esta fuente, por lo que no hay que combinar niveles de detalle d
 
 ## 4. EDA e inspección de calidad
 
-El análisis completo, con el código y sus resultados, está en el [notebook de EDA]([../../notebooks/01_eda.ipynb](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/notebooks)). Se trabajó con la muestra completa: 35.040 filas y 11 columnas.
+El análisis completo, con el código y sus resultados, está en el [notebook de EDA](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/Actividad_1/notebooks/01_eda.ipynb). Se trabajó con la muestra completa: 35.040 filas y 11 columnas.
 
 ### 4.1 Controles aplicados
 
@@ -107,17 +107,17 @@ Por lo tanto, el CO₂, la energía reactiva y el factor de potencia **se conoce
 
 ### 4.5 Variables principales
 
-![Distribución de la energía activa](../../reports/figuras/01_distribucion_energia.png)
+![Distribución de la energía activa](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/Actividad_1/reports/figuras/01_distribucion_energia.png)
 
 La energía activa tiene **dos estados claros**: la planta en reposo, alrededor de 3–4 kWh por intervalo, y la planta produciendo, entre 30 y 100 kWh. Por este motivo la mediana (4,6 kWh) es muy inferior a la media (27,4 kWh). El tipo de carga separa bien estos estados. Los consumos altos, de hasta 157 kWh, aparecen en periodos de producción y son coherentes, así que se conservan.
 
-![Perfil diario y evolución anual](../../reports/figuras/02_perfil_y_evolucion.png)
+![Perfil diario y evolución anual](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/Actividad_1/reports/figuras/02_perfil_y_evolucion.png)
 
 En los días laborables la actividad se organiza en tres bloques (8:00–12:00, 13:00–17:30 y 18:00–21:00). En fin de semana se repiten los dos primeros con un consumo de aproximadamente un tercio. Los días con menor consumo coinciden con festivos y paradas, como Chuseok (23 al 26 de septiembre) y principios de agosto. Son valores poco habituales pero válidos, y se conservan.
 
 El tipo de carga muestra un patrón muy regular: siempre es ligera entre las 23:00 y las 9:00, y también durante 62 días completos que corresponden a domingos, algunos sábados y festivos. En el resto, el reparto entre carga media y máxima depende de la hora y de la estación. Esto sugiere que `tipo_carga` **sigue un calendario de franjas horarias**, como las tarifas eléctricas por periodos, y no se calcula a partir del consumo. Si se confirma, será una variable conocida de antemano y útil para prever.
 
-![Factor de potencia inductivo](../../reports/figuras/03_factor_potencia.png)
+![Factor de potencia inductivo](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/Actividad_1/reports/figuras/03_factor_potencia.png)
 
 El 54,8 % de los intervalos tiene un factor de potencia inductivo por debajo del 90 %. Este valor bajo se concentra en los periodos de reposo (70 % de media en carga ligera, frente al 91–93 % en carga media y máxima). Es el tipo de comportamiento que el panel podría señalar como algo a revisar.
 
@@ -183,7 +183,7 @@ El pipeline imprime cada fase y se detiene sin guardar la salida si alguna valid
 | Nulos de energía solo en lecturas nulas marcadas | 1 | Sí |
 | Nulos de CO₂ solo en filas marcadas | 48 | Sí |
 
-Resultado completo en [`reports/01_validacion_silver.csv`](../../reports/01_validacion_silver.csv).
+Resultado completo en [`reports/01_validacion_silver.csv`](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/Actividad_1/reports/01_validacion_silver.csv).
 
 ## 8. Comparación antes y después
 
@@ -200,7 +200,7 @@ Resultado completo en [`reports/01_validacion_silver.csv`](../../reports/01_vali
 | Intervalos con todas las medidas a 0 | 1 | 0 |
 | CO₂ = 0 con consumo alto | 47 | 0 |
 
-Los 53 nulos de silver son intencionados: 6 corresponden a la lectura nula y 47 al CO₂ incoherente, y todos están identificados con su marca. **No queda ningún problema pendiente** que impida usar silver. La salida está en [`data/silver/consumo_planta_15min.csv`](../../data/silver/consumo_planta_15min.csv).
+Los 53 nulos de silver son intencionados: 6 corresponden a la lectura nula y 47 al CO₂ incoherente, y todos están identificados con su marca. **No queda ningún problema pendiente** que impida usar silver. La salida está en [`data/silver/consumo_planta_15min.csv`](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/data/silver).
 
 ## 9. Resultados y conclusiones
 
@@ -226,10 +226,10 @@ Los 53 nulos de silver son intencionados: 6 corresponden a la lectura nula y 47 
 
 | Evidencia | Ubicación |
 |---|---|
-| Código del ETL | [`src/`](../../src/) |
-| Pruebas | [`tests/test_transform.py`](../../tests/test_transform.py) |
-| EDA con gráficos e interpretación | [`notebooks/01_eda.ipynb`](../../notebooks/01_eda.ipynb) |
-| Original y silver | [`data/raw/`](../../data/raw/) y [`data/silver/`](../../data/silver/) |
-| Instrucciones y variables | [`data/README.md`](../../data/README.md) |
-| Comparación antes/después, acciones y validación | [`reports/`](../../reports/) |
-| Dependencias | [`requirements.txt`](../../requirements.txt) |
+| Código del ETL | [`src/`](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/src) |
+| Pruebas | [`tests/test_transform.py`](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/tests) |
+| EDA con gráficos e interpretación | [`notebooks/01_eda.ipynb`](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/Actividad_1/notebooks/01_eda.ipynb) |
+| Original y silver | [`data/raw/`](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/data/silver) y [`data/silver/`](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/data/silver) |
+| Instrucciones y variables | [`data/README.md`](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/Actividad_1/data/README.md) |
+| Comparación antes/después, acciones y validación | [`reports/`](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/reports) |
+| Dependencias | [`requirements.txt`](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/Actividad_1/requirements.txt) |
