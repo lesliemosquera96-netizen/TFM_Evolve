@@ -11,8 +11,9 @@ Pasos: extracción -> diagnóstico -> limpieza -> validación -> guardado.
 import argparse
 import sys
 
-from src.etl import diagnose, extract, load, transform, validate
-from src.etl.config import RAW_FILE, REPORTS_DIR, SILVER_FILE
+from Actividad_1.src.etl import diagnose, extract, load, transform
+from Actividad_1.src.etl import validate
+from Actividad_1.src.etl.config import RAW_FILE, REPORTS_DIR, SILVER_FILE
 
 
 def run(descargar: bool = False) -> int:
