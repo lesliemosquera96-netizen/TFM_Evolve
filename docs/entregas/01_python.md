@@ -1,7 +1,7 @@
 # Actividad 1. Python: fuentes de datos, EDA y limpieza
 
-**Idea candidata:** Sistema de IA para optimización energética y mantenimiento predictivo industrial (idea 3 de la [actividad 0](00_ideas.md)).
-**Evidencias:** [ETL en `src/`](../../src/) · [notebook de EDA](../../notebooks/01_eda.ipynb) · [instrucciones de datos](../../data/README.md) · [informes de calidad](../../reports/)
+**Idea candidata:** Sistema de IA para optimización energética y mantenimiento predictivo industrial (idea 3 de la [actividad 0](docs/entregas/00_ideas.md)).
+**Evidencias:** [ETL en `src/`]([../../src/](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/src)) · [notebook de EDA]([../../notebooks/01_eda.ipynb](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/notebooks)) · [instrucciones de datos]([[../../data/README.md](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/README.md)](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/Actividad_1/data/README.md)) · [informes de calidad]((https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/tests))
 
 ---
 
@@ -37,7 +37,7 @@ En esta actividad comprobamos si los datos permiten construir esa previsión: qu
 | Responsable | Sathishkumar V E (Sunchon National University), Changsun Shin y Yongyun Cho. Publicado en el UCI Machine Learning Repository |
 | Referencia | [archive.ics.uci.edu/dataset/851](https://archive.ics.uci.edu/dataset/851/steel+industry+energy+consumption) · DOI [10.24432/C52G8C](https://doi.org/10.24432/C52G8C) |
 | Procedencia de los datos | Planta de DAEWOO Steel Co. Ltd en Gwangyang (Corea del Sur), registrados mediante un sistema de medición IoT |
-| Método de obtención | Descarga del ZIP oficial, manual o con `python -m src.pipeline --descargar` (ver [data/README.md](../../data/README.md)) |
+| Método de obtención | Descarga del ZIP oficial, manual o con `python -m src.pipeline --descargar` (ver [data/README.md](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/README.md)) |
 | Requisitos de acceso | Ninguno: descarga pública sin registro |
 | Formato | CSV con codificación UTF-8 con BOM y saltos de línea de Windows (CRLF), 2,7 MB |
 | Fecha de acceso | 23/11/2026 |
@@ -56,7 +56,7 @@ En esta actividad comprobamos si los datos permiten construir esa previsión: qu
 - **Retraso:** en una planta real, el contador ofrecería cada medición al terminar el intervalo. En esta fuente, todo el periodo está disponible de antemano, así que el pipeline deberá simular la llegada de los datos respetando el orden temporal.
 - **Adecuación al producto:** una resolución de 15 minutos es suficiente para prever el consumo del día siguiente por franjas y para detectar comportamientos anómalos en el mismo día. Un solo año permite observar la estacionalidad semanal y algunos festivos, pero no comparar el mismo mes entre años.
 
-**Granularidad y variables.** Cada fila representa **la energía consumida por toda la planta en un intervalo de 15 minutos**. No hay medidas por máquina ni por línea de producción. El registro se identifica de forma única por su marca temporal (`ts_inicio` en silver). La tabla completa de variables, tipos y unidades está en [data/README.md](../../data/README.md#variables-de-silver).
+**Granularidad y variables.** Cada fila representa **la energía consumida por toda la planta en un intervalo de 15 minutos**. No hay medidas por máquina ni por línea de producción. El registro se identifica de forma única por su marca temporal (`ts_inicio` en silver). La tabla completa de variables, tipos y unidades está en [data/README.md]([../../data/README.md#variables-de-silver](https://github.com/lesliemosquera96-netizen/TFM_Evolve/blob/main/Actividad_1/data/README.md)).
 
 | Variable original | Variable en silver | Tipo | Unidad |
 |---|---|---|---|
@@ -74,7 +74,7 @@ Solo se utiliza esta fuente, por lo que no hay que combinar niveles de detalle d
 
 ## 4. EDA e inspección de calidad
 
-El análisis completo, con el código y sus resultados, está en el [notebook de EDA](../../notebooks/01_eda.ipynb). Se trabajó con la muestra completa: 35.040 filas y 11 columnas.
+El análisis completo, con el código y sus resultados, está en el [notebook de EDA]([../../notebooks/01_eda.ipynb](https://github.com/lesliemosquera96-netizen/TFM_Evolve/tree/main/Actividad_1/notebooks)). Se trabajó con la muestra completa: 35.040 filas y 11 columnas.
 
 ### 4.1 Controles aplicados
 
